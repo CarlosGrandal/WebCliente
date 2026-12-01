@@ -1,5 +1,15 @@
 [
   {
+    "id": "9cc957e7-e01b-49b7-9397-dec189bf37d1",
+    "nombre": "Carlos",
+    "apellido": "Grandal",
+    "dni": "12345678Z",
+    "dorsal": 2,
+    "fechaNacimiento": "2026-11-18",
+    "posicion": "Delantero",
+    "createdAt": "2026-11-18T09:47:13.829Z"
+  },
+  {
     "id": "25aa11ef-c76d-4180-ac49-d89595714bb7",
     "nombre": "nacho",
     "apellido": "oya",

@@ -76,8 +76,6 @@ Transcripción literal de las peticiones del usuario posteriores al prompt inici
 
 > imagino que necesito actualizar los vites para poder verla
 
-> cuanto has hecho? has hecho los 5?
-
 > No me gusta mucho la web. la imagen que te he pasado es el escudo del equipo. Quiero que haya mas animaciones por ejemplo cuando cargas la web que aparezca un balon y despues el texto, el equipo no son unos niños pequeños, pon una foto de bluelock temporada 2 una foto de el equipo bluelock que le va a hacer ilusion a un amigo. Proximo partido es contra el Barça a las 21:00 el domingo, asi que cambia esa info para que esté bien. Nuestra plantilla usa personajes de bluelock tambien. Hemos jugado 7 partidos, perdido 6 ganado 1, con 5 goles
 
 > Vale en por asi decirlo la portada, quita el texto que tienen el logo y pone desde el barrio con orgullo, en vez de eso y tener la imagen borrosa de bluelock que sea la imagen borrosa el logo. Mas que un equipo sale solo nagi, quiero a todo el equipo, una foto de equipo de bluelock temporada dos, en proximo partido pon el escudo del barça no esa mierda, y en nuestra plantilla que se vea por ejemplo en un campo de futbol 7 y que las fotos sean mejores no como el personaje tan estético

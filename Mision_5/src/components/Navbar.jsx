@@ -23,10 +23,10 @@ export default function Navbar({ dark, onToggleTheme }) {
         </a>
         <div className="hidden items-center gap-7 md:flex">
           {navigation.map((item) => <a key={item.href} href={item.href} aria-current={active === item.href ? 'page' : undefined} className={`nav-link ${active === item.href ? 'nav-active' : ''}`}>{item.label}</a>)}
-          <button type="button" className="theme-toggle" aria-label={`Cambiar a modo ${dark ? 'claro' : 'oscuro'}`} onClick={onToggleTheme}>{dark ? <SunIcon /> : <MoonIcon />}</button>
+          <button type="button" className="theme-toggle" aria-label={`Cambiar a modo ${dark ? 'claro' : 'oscuro'}`} onClick={onToggleTheme}><BallIcon dark={dark} /></button>
         </div>
         <div className="flex items-center gap-2 md:hidden">
-          <button type="button" className="theme-toggle" aria-label={`Cambiar a modo ${dark ? 'claro' : 'oscuro'}`} onClick={onToggleTheme}>{dark ? <SunIcon /> : <MoonIcon />}</button>
+          <button type="button" className="theme-toggle" aria-label={`Cambiar a modo ${dark ? 'claro' : 'oscuro'}`} onClick={onToggleTheme}><BallIcon dark={dark} /></button>
           <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}>
             <span className={open ? 'hamburger hamburger-top-open' : 'hamburger'} /><span className={open ? 'hamburger hamburger-mid-open' : 'hamburger'} /><span className={open ? 'hamburger hamburger-bot-open' : 'hamburger'} />
           </button>
@@ -41,5 +41,21 @@ export default function Navbar({ dark, onToggleTheme }) {
   )
 }
 
-function MoonIcon() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> }
-function SunIcon() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg> }
+function BallIcon({ dark }) {
+  const ball = dark ? '#fff' : '#102A43'
+  const panels = dark ? '#102A43' : '#fff'
+  return (
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" className="theme-ball h-5 w-5">
+      <circle cx="50" cy="50" r="46" fill={ball} stroke="currentColor" strokeWidth="5" />
+      <g fill={panels} stroke={panels} strokeWidth="3" strokeLinejoin="round">
+        <path d="m50 31 14 10-5 16H41l-5-16 14-10Z" />
+        <path d="m50 5 13 7 1 15-14 4-14-4 1-15 13-7Z" />
+        <path d="m91 31-4 15-13 8-10-13 1-14 14-7 12 11Z" />
+        <path d="m76 83-14 9-13-7 7-28 13-4 10 14-3 16Z" />
+        <path d="m24 83-3-16 10-14 13 4 7 28-13 7-14-9Z" />
+        <path d="m9 31 12-11 14 7 1 14-10 13-13-8-4-15Z" />
+      </g>
+      <circle cx="50" cy="50" r="46" stroke="currentColor" strokeWidth="5" />
+    </svg>
+  )
+}

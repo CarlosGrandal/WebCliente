@@ -56,6 +56,8 @@ img { display: block; }
 .nav-link:hover::after, .nav-active::after { transform: scaleX(1); }
 .theme-toggle, .menu-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgb(255 255 255 / .22); color: white; transition: border-color .2s, color .2s, background .2s; }
 .theme-toggle:hover, .menu-toggle:hover { border-color: #C9A44C; color: #e2c36d; }
+.theme-ball { transition: transform 300ms ease; }
+.theme-toggle:hover .theme-ball { transform: rotate(28deg); }
 .menu-toggle { align-content: center; gap: 5px; }
 .hamburger { width: 18px; height: 1.5px; background: currentColor; transition: transform .2s, opacity .2s; }
 .hamburger-top-open { transform: translateY(6.5px) rotate(45deg); }

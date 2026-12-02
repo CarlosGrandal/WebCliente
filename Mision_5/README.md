@@ -69,3 +69,37 @@ El diseño parte de móvil. Navbar, partido, formación de fútbol 7 y galería 
 ## Comprobaciones y uso de IA
 
 `npm run build` valida la compilación. No hay linter ni suite de pruebas configurados. Se utilizó inteligencia artificial como herramienta de apoyo para diseñar y desarrollar la interfaz y documentar el proyecto.
+
+### Iteraciones de diseño con IA
+
+Transcripción literal de las peticiones del usuario posteriores al prompt inicial adjunto. Se excluye también la petición actual de incorporar esta transcripción:
+
+> imagino que necesito actualizar los vites para poder verla
+
+> cuanto has hecho? has hecho los 5?
+
+> No me gusta mucho la web. la imagen que te he pasado es el escudo del equipo. Quiero que haya mas animaciones por ejemplo cuando cargas la web que aparezca un balon y despues el texto, el equipo no son unos niños pequeños, pon una foto de bluelock temporada 2 una foto de el equipo bluelock que le va a hacer ilusion a un amigo. Proximo partido es contra el Barça a las 21:00 el domingo, asi que cambia esa info para que esté bien. Nuestra plantilla usa personajes de bluelock tambien. Hemos jugado 7 partidos, perdido 6 ganado 1, con 5 goles
+
+> Vale en por asi decirlo la portada, quita el texto que tienen el logo y pone desde el barrio con orgullo, en vez de eso y tener la imagen borrosa de bluelock que sea la imagen borrosa el logo. Mas que un equipo sale solo nagi, quiero a todo el equipo, una foto de equipo de bluelock temporada dos, en proximo partido pon el escudo del barça no esa mierda, y en nuestra plantilla que se vea por ejemplo en un campo de futbol 7 y que las fotos sean mejores no como el personaje tan estético
+
+> No está mal, la portada menos borroso el escudo, y no has quitado lo que te he pedido. En la imagen de quines somos en vez de blue lock vs u-20 pon los chavales vs real madrid y abajo imagen de la unica victoria. Momentos del equipo lo mismo, que no mecione ni a bluelock ni a u-20
+
+> casi la portada, un pelin menos borroso
+
+> haz que la pelota de la portada que pasa volando pinte la imagen de fondo tambien, que sea solo el azul ese hasta que pase la pelota
+
+> demasiado rapido, no se aprecia bien que aparece gracias al balon
+
+> se queda el balon demasiado tiempo parado cuando llega al final
+
+> no, no me gusta nada, tarda demasiado
+
+> tarda demasiado en aparecer el texto desde que se va la bola, hazlo 0.5
+
+> reduce lo que tarda en llegar el balon al otro extremo
+
+> haz que mas imagenes interactuen con el mouse (se vuelvan mas grandes, se muevan de lado a lado, etc)
+
+> haz que para cambiar a modo claro/oscuro no sea una luna sol, sea un balon
+
+> que se inviertan los colores al cambiar de modo y que parezca mas un balon

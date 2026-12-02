@@ -1,3 +1,9 @@
+const officialBlueLockAssets = 'https://tv.bluelock-pr.com/tv2nd/wp-content'
+const characterPortrait = (filename, version = '?202406=') => `${officialBlueLockAssets}/themes/bluelock-tv2nd-theme/_assets/images/char/detail/${filename}${version}`
+
+export const blueLockSeasonTwoKeyVisual = `${officialBlueLockAssets}/uploads/2024/05/key540530-566x800.jpg`
+export const blueLockOfficialPage = 'https://tv.bluelock-pr.com/tv2nd/'
+
 export const navigation = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'El equipo', href: '#equipo' },
@@ -7,34 +13,34 @@ export const navigation = [
 ]
 
 export const nextMatch = {
-  competition: 'PRÓXIMO ENCUENTRO · PARTIDO DE DEMOSTRACIÓN',
+  competition: 'PRÓXIMO PARTIDO',
   home: 'Los Chavales FC',
-  away: 'Atlético del Barrio',
-  date: 'Sábado, 12 de diciembre de 2026',
-  time: '18:30',
-  venue: 'Campo Municipal · Madrid',
-  note: 'Datos ficticios de demostración. Sustitúyelos antes de publicar.',
+  away: 'Barça',
+  date: 'Domingo, 6 de diciembre de 2026',
+  time: '21:00',
+  venue: 'Lugar por confirmar',
+  note: 'Partido indicado por el equipo.',
 }
 
 export const players = [
-  { number: '01', first: 'Dani', last: 'Serrano', position: 'PORTERO', photo: 'photo-1508098682722-e99c43a406b2' },
-  { number: '04', first: 'Marcos', last: 'López', position: 'DEFENSA', photo: 'photo-1517466787929-bc90951d0974' },
-  { number: '08', first: 'Álvaro', last: 'Martín', position: 'CENTROCAMPISTA', photo: 'photo-1526232761682-d26e03ac148e' },
-  { number: '10', first: 'Javi', last: 'Navarro', position: 'DELANTERO', photo: 'photo-1574629810360-7efbbe195018' },
+  { number: '15', first: 'Yoichi', last: 'Isagi', position: 'DELANTERO', photo: characterPortrait('isagi_.png', '') },
+  { number: '01', first: 'Rin', last: 'Itoshi', position: 'DELANTERO', photo: characterPortrait('itoshi-r.png') },
+  { number: '07', first: 'Seishiro', last: 'Nagi', position: 'DELANTERO', photo: characterPortrait('nagi.png') },
+  { number: '16', first: 'Meguru', last: 'Bachira', position: 'EXTREMO', photo: characterPortrait('bachira.png') },
+  { number: '44', first: 'Hyoma', last: 'Chigiri', position: 'EXTREMO', photo: characterPortrait('chigiri.png') },
+  { number: '88', first: 'Gin', last: 'Gagamaru', position: 'PORTERO', photo: characterPortrait('gagamaru.png') },
 ]
 
 export const gallery = [
-  { title: 'Día de partido', category: 'PARTIDO', photo: 'photo-1522778119026-d647f0596c20', span: 'md:col-span-2 md:row-span-2' },
-  { title: 'Juntos, siempre', category: 'EQUIPO', photo: 'photo-1517466787929-bc90951d0974', span: '' },
-  { title: 'En cada entrenamiento', category: 'ENTRENAMIENTO', photo: 'photo-1526232761682-d26e03ac148e', span: '' },
-  { title: 'La alegría de marcar', category: 'CELEBRACIÓN', photo: 'photo-1574629810360-7efbbe195018', span: 'md:col-span-2' },
+  { title: 'El equipo Blue Lock', category: 'TEMPORADA 2', photo: blueLockSeasonTwoKeyVisual, span: 'md:col-span-2 md:row-span-2', poster: true },
+  { title: 'Yoichi Isagi', category: 'DELANTERO', photo: players[0].photo, span: '', poster: false },
+  { title: 'Rin Itoshi', category: 'DELANTERO', photo: players[1].photo, span: '', poster: false },
+  { title: 'Meguru Bachira', category: 'EXTREMO', photo: players[3].photo, span: 'md:col-span-2', poster: false },
 ]
 
 export const stats = [
-  { value: '24', label: 'PARTIDOS JUGADOS' },
-  { value: '16', label: 'VICTORIAS' },
-  { value: '58', label: 'GOLES' },
-  { value: '26/27', label: 'TEMPORADA' },
+  { value: '07', label: 'PARTIDOS JUGADOS' },
+  { value: '01', label: 'VICTORIA' },
+  { value: '06', label: 'DERROTAS' },
+  { value: '05', label: 'GOLES' },
 ]
-
-export const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`

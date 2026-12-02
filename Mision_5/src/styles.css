@@ -11,7 +11,8 @@
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-sans: "DM Sans", Arial, sans-serif;
   --animate-fade-in: fade-in 700ms cubic-bezier(.2,.7,.25,1) both;
-  --animate-ball-entrance: ball-entrance 1350ms cubic-bezier(.2,.7,.25,1) both;
+  --animate-ball-entrance: ball-entrance 1100ms cubic-bezier(.22,.62,.32,1) both;
+  --animate-watermark-paint: watermark-paint 1100ms cubic-bezier(.22,.62,.32,1) both;
 
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(14px); }
@@ -21,7 +22,12 @@
     0% { opacity: 0; transform: translate(-45vw, -50%) rotate(-360deg) scale(.25); }
     20% { opacity: 1; }
     78% { opacity: 1; transform: translate(32vw, -50%) rotate(510deg) scale(1); }
-    100% { opacity: 0; transform: translate(38vw, -50%) rotate(630deg) scale(.8); }
+    100% { opacity: 0; transform: translate(75vw, -50%) rotate(900deg) scale(.8); }
+  }
+  @keyframes watermark-paint {
+    0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+    18% { opacity: .23; }
+    100% { opacity: .23; clip-path: inset(0 0 0 0); }
   }
 }
 
@@ -67,8 +73,10 @@ img { display: block; }
 .link-arrow:hover { color: #92701F; }
 .social-link, .footer-link { transition: color .18s; }
 .social-link:hover, .footer-link:hover { color: #e2c36d; }
-.hero-watermark { top: -25%; right: -16%; width: min(94vw, 1050px); height: 150%; object-fit: contain; opacity: .23; filter: blur(3px) brightness(1.45) saturate(.65); transform: rotate(-12deg) scale(1.1); mix-blend-mode: screen; }
-.hero-copy { animation-delay: 1.45s; }
+.hero-watermark { top: -25%; right: -16%; width: min(94vw, 1050px); height: 150%; object-fit: contain; opacity: 0; filter: blur(1px) brightness(1.45) saturate(.65); transform: rotate(-12deg) scale(1.1); mix-blend-mode: screen; animation: var(--animate-watermark-paint); }
+.hero-watermark { transition: transform 650ms ease, filter 650ms ease; }
+.hero:hover .hero-watermark { transform: rotate(-9deg) scale(1.14); filter: blur(1px) brightness(1.65) saturate(.85); }
+.hero-copy { animation-delay: 1.6s; }
 .hero-ball { position: absolute; z-index: 2; top: 48%; left: 50%; width: clamp(44px, 7vw, 82px); aspect-ratio: 1; pointer-events: none; animation: var(--animate-ball-entrance); filter: drop-shadow(0 10px 24px rgb(0 0 0 / .45)); }
 .football-pitch { position: relative; isolation: isolate; width: 100%; max-width: 860px; margin-inline: auto; overflow: hidden; aspect-ratio: .78; border: 2px solid rgb(255 255 255 / .82); border-radius: 12px; background: repeating-linear-gradient(90deg, #167342 0 12.5%, #1b7e48 12.5% 25%); box-shadow: 0 18px 48px rgb(6 40 22 / .2); }
 .football-pitch::before { position: absolute; z-index: -1; top: 50%; right: 0; left: 0; height: 1px; background: rgb(255 255 255 / .68); content: ""; }
@@ -82,8 +90,12 @@ img { display: block; }
 .football-formation { position: relative; display: grid; width: 100%; height: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); align-items: center; justify-items: center; padding: .8rem .25rem; }
 .formation-player { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: .12rem; text-align: center; }
 .formation-photo-wrap { position: relative; width: clamp(48px, 13vw, 72px); aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; background: #102A43; box-shadow: 0 5px 16px rgb(0 0 0 / .35); transition: transform .25s, box-shadow .25s; }
-.formation-player:hover .formation-photo-wrap { transform: scale(1.1); box-shadow: 0 0 0 4px rgb(201 164 76 / .65), 0 8px 20px rgb(0 0 0 / .38); }
+.formation-player:hover .formation-photo-wrap { transform: translate(3px, -5px) scale(1.12); box-shadow: 0 0 0 4px rgb(201 164 76 / .65), 0 8px 20px rgb(0 0 0 / .38); }
 .formation-photo { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center 32%; }
+.about-photo { transition: transform 650ms ease, filter 650ms ease; }
+.group:hover .about-photo { transform: translateX(4px) scale(1.035); filter: saturate(1.12) contrast(1.03); }
+.gallery-tile { transition: box-shadow 300ms ease; }
+.gallery-tile:hover { box-shadow: 0 16px 38px rgb(16 42 67 / .24); }
 .formation-number { position: absolute; right: -5px; bottom: -3px; display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #fff; border-radius: 50%; background: #C9A44C; color: #102A43; font-size: 9px; font-weight: 900; }
 .formation-name { max-width: 100%; overflow: hidden; padding: 0 .22rem; color: #fff; font-size: 10px; font-weight: 800; line-height: 1.05; text-overflow: ellipsis; text-shadow: 0 2px 6px #062815; white-space: nowrap; }
 .formation-position { border-radius: 2px; background: rgb(7 37 22 / .58); padding: 1px 4px; color: #f2d887; font-size: 7px; font-weight: 800; letter-spacing: .08em; }

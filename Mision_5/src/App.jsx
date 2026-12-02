@@ -31,7 +31,7 @@ export default function App() {
 }
 
 function Hero() {
-  return <section id="inicio" className="hero relative isolate flex min-h-[640px] items-center overflow-hidden text-white sm:min-h-[690px] lg:min-h-[760px]">
+  return <section id="inicio" className="hero relative isolate flex min-h-[640px] items-center overflow-hidden bg-navy text-white sm:min-h-[690px] lg:min-h-[760px]">
     <img className="hero-watermark absolute -z-20" src="/images/los-chavales-crest.png" alt="" aria-hidden="true" fetchPriority="high" />
     <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/95 to-navy/45" />
     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
@@ -55,8 +55,8 @@ function Hero() {
 function About() {
   return <section id="equipo" className="section-pad bg-slate-50 dark:bg-slate-900/70">
     <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-20 lg:px-10">
-      <div className="relative order-2 lg:order-1">
-        <img src={blueLockTeamStill} alt="Los Chavales FC en la celebración de su única victoria" className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl" loading="lazy" />
+      <div className="group relative order-2 lg:order-1">
+        <img src={blueLockTeamStill} alt="Los Chavales FC en la celebración de su única victoria" className="about-photo aspect-[4/3] w-full rounded-sm object-cover shadow-xl" loading="lazy" />
         <div className="absolute -bottom-5 right-4 border-l-4 border-gold bg-navy px-5 py-4 text-white shadow-xl sm:right-8 sm:px-7"><p className="font-display text-2xl font-bold uppercase sm:text-3xl">Los Chavales vs Real Madrid</p><p className="mt-1 text-xs tracking-wide text-white/70">IMAGEN DE LA ÚNICA VICTORIA</p></div>
         <div className="absolute -left-3 -top-3 -z-0 h-24 w-24 border-l-2 border-t-2 border-gold/70 sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
       </div>
@@ -126,7 +126,7 @@ function Gallery() {
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
       <div className="mb-8 flex items-end justify-between sm:mb-10"><SectionHeading kicker="VIVIRLO JUNTOS" title={<>Momentos de <em>equipo.</em></>} /><a href="#contacto" className="link-arrow hidden sm:inline-flex">Síguenos <ArrowIcon /></a></div>
       <div className="grid auto-rows-[190px] grid-cols-1 gap-3 min-[500px]:grid-cols-2 sm:auto-rows-[210px] md:grid-cols-4 md:auto-rows-[180px] lg:auto-rows-[220px]">
-        {gallery.map((item) => <figure key={item.title} className={`gallery-tile group relative overflow-hidden bg-navy ${item.span}`}><img src={item.photo} alt={item.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-105 ${item.poster ? 'object-cover' : 'object-contain bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 p-3'}`}/><div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-90 transition group-hover:opacity-100"/><figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5"><span className="text-[9px] font-bold tracking-[.2em] text-gold">{item.category}</span><p className="mt-1 font-display text-xl font-bold uppercase sm:text-2xl">{item.title}</p></figcaption></figure>)}
+        {gallery.map((item) => <figure key={item.title} className={`gallery-tile group relative overflow-hidden bg-navy ${item.span}`}><img src={item.photo} alt={item.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-110 group-hover:translate-x-1 group-hover:saturate-125 ${item.poster ? 'object-cover' : 'object-contain bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 p-3'}`}/><div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-90 transition group-hover:opacity-100"/><figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5"><span className="text-[9px] font-bold tracking-[.2em] text-gold">{item.category}</span><p className="mt-1 font-display text-xl font-bold uppercase sm:text-2xl">{item.title}</p></figcaption></figure>)}
       </div>
       <a href="#contacto" className="link-arrow mt-5 sm:hidden">Síguenos <ArrowIcon /></a>
     </div>

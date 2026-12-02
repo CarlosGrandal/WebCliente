@@ -67,7 +67,7 @@ img { display: block; }
 .link-arrow:hover { color: #92701F; }
 .social-link, .footer-link { transition: color .18s; }
 .social-link:hover, .footer-link:hover { color: #e2c36d; }
-.hero-watermark { top: -25%; right: -16%; width: min(94vw, 1050px); height: 150%; object-fit: contain; opacity: .18; filter: blur(11px) brightness(1.65) saturate(.65); transform: rotate(-12deg) scale(1.1); mix-blend-mode: screen; }
+.hero-watermark { top: -25%; right: -16%; width: min(94vw, 1050px); height: 150%; object-fit: contain; opacity: .23; filter: blur(3px) brightness(1.45) saturate(.65); transform: rotate(-12deg) scale(1.1); mix-blend-mode: screen; }
 .hero-copy { animation-delay: 1.45s; }
 .hero-ball { position: absolute; z-index: 2; top: 48%; left: 50%; width: clamp(44px, 7vw, 82px); aspect-ratio: 1; pointer-events: none; animation: var(--animate-ball-entrance); filter: drop-shadow(0 10px 24px rgb(0 0 0 / .45)); }
 .football-pitch { position: relative; isolation: isolate; width: 100%; max-width: 860px; margin-inline: auto; overflow: hidden; aspect-ratio: .78; border: 2px solid rgb(255 255 255 / .82); border-radius: 12px; background: repeating-linear-gradient(90deg, #167342 0 12.5%, #1b7e48 12.5% 25%); box-shadow: 0 18px 48px rgb(6 40 22 / .2); }

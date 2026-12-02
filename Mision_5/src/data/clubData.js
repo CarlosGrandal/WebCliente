@@ -1,7 +1,4 @@
-const officialBlueLockAssets = 'https://tv.bluelock-pr.com/tv2nd/wp-content'
-export const blueLockSeasonTwoKeyVisual = `${officialBlueLockAssets}/uploads/2024/05/key540530-566x800.jpg`
 export const blueLockTeamStill = 'https://butwhytho.net/wp-content/uploads/2024/11/Blue-Lock-Season-2-Episode-6-But-Why-Tho-2.jpg'
-export const blueLockOfficialPage = 'https://tv.bluelock-pr.com/tv2nd/'
 export const barcaCrest = 'https://upload.wikimedia.org/wikinews/en/4/47/FC_Barcelona_%28crest%29.svg'
 
 export const navigation = [
@@ -33,10 +30,10 @@ export const players = [
 ]
 
 export const gallery = [
-  { title: 'Blue Lock vs. U-20', category: 'TEMPORADA 2', photo: blueLockSeasonTwoKeyVisual, span: 'md:col-span-2 md:row-span-2', poster: true },
-  { title: 'La alineación', category: 'DÍA DE PARTIDO', photo: blueLockTeamStill, span: '', poster: true },
-  { title: 'Jugar al límite', category: 'EN EL CAMPO', photo: players[0].photo, span: '', poster: true },
-  { title: 'Todos a una', category: 'EL EQUIPO', photo: players[3].photo, span: 'md:col-span-2', poster: true },
+  { title: 'La única victoria', category: 'LOS CHAVALES VS REAL MADRID', photo: blueLockTeamStill, span: 'md:col-span-2 md:row-span-2', poster: true },
+  { title: 'Una noche especial', category: 'PARTIDO', photo: players[0].photo, span: '', poster: true },
+  { title: 'La alineación', category: 'NUESTRO EQUIPO', photo: players[1].photo, span: '', poster: true },
+  { title: 'Todos a una', category: 'CELEBRACIÓN', photo: players[3].photo, span: 'md:col-span-2', poster: true },
 ]
 
 export const stats = [

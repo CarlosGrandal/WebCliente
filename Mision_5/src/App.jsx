@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Crest from './components/Crest.jsx'
 import Navbar from './components/Navbar.jsx'
-import { barcaCrest, blueLockOfficialPage, blueLockSeasonTwoKeyVisual, blueLockTeamStill, gallery, nextMatch, players, stats } from './data/clubData.js'
+import { barcaCrest, blueLockTeamStill, gallery, nextMatch, players, stats } from './data/clubData.js'
 
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -38,8 +38,8 @@ function Hero() {
     <div className="hero-ball" aria-hidden="true"><FootballIcon /></div>
     <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-24 sm:px-8 lg:px-10 lg:pb-24">
       <div className="hero-copy max-w-3xl animate-fade-in lg:max-w-[58%]">
-        <div className="mb-7 flex items-center gap-4 sm:mb-8"><Crest className="h-[74px] w-[66px] drop-shadow-lg sm:h-24 sm:w-[86px]"/><p className="eyebrow text-gold sm:text-sm">DESDE EL BARRIO, CON ORGULLO</p></div>
-        <p className="mb-1 font-display text-sm font-bold tracking-[.28em] text-gold sm:text-base">UN EQUIPO. UNA FAMILIA. UNA PASIÓN.</p>
+        <div className="mb-6 flex items-center sm:mb-7"><Crest className="h-[74px] w-[66px] drop-shadow-lg sm:h-24 sm:w-[86px]"/></div>
+        <p className="mb-1 font-display text-sm font-bold tracking-[.28em] text-gold sm:text-base">DESDE EL BARRIO, CON ORGULLO.</p>
         <h1 className="max-w-[900px] font-display text-[clamp(3.4rem,11vw,7.8rem)] font-extrabold uppercase leading-[.82] tracking-tight">Los Chavales<br/><span className="text-white">FC</span><span className="text-gold">.</span></h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:mt-8 sm:text-lg">Siete partidos. Cinco goles. Y un equipo que vuelve al campo con más hambre.</p>
         <div className="mt-8 flex flex-col gap-3 min-[440px]:flex-row sm:mt-10">
@@ -56,14 +56,14 @@ function About() {
   return <section id="equipo" className="section-pad bg-slate-50 dark:bg-slate-900/70">
     <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-20 lg:px-10">
       <div className="relative order-2 lg:order-1">
-        <img src={blueLockTeamStill} alt="Los jugadores de BLUE LOCK y la selección U-20 forman sobre el campo antes del partido" className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl" loading="lazy" />
-        <div className="absolute -bottom-5 right-4 border-l-4 border-gold bg-navy px-5 py-4 text-white shadow-xl sm:right-8 sm:px-7"><p className="font-display text-2xl font-bold uppercase sm:text-3xl">Blue Lock vs. U-20</p><p className="mt-1 text-xs tracking-wide text-white/70">IMAGEN DE LA TEMPORADA 2</p></div>
+        <img src={blueLockTeamStill} alt="Los Chavales FC en la celebración de su única victoria" className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl" loading="lazy" />
+        <div className="absolute -bottom-5 right-4 border-l-4 border-gold bg-navy px-5 py-4 text-white shadow-xl sm:right-8 sm:px-7"><p className="font-display text-2xl font-bold uppercase sm:text-3xl">Los Chavales vs Real Madrid</p><p className="mt-1 text-xs tracking-wide text-white/70">IMAGEN DE LA ÚNICA VICTORIA</p></div>
         <div className="absolute -left-3 -top-3 -z-0 h-24 w-24 border-l-2 border-t-2 border-gold/70 sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
       </div>
       <div className="order-1 lg:order-2">
         <SectionHeading kicker="QUIÉNES SOMOS" title={<>Más que un<br/><em>equipo.</em></>} />
         <p className="mt-6 text-base leading-7 text-slate-600 dark:text-slate-300">Siete jornadas han puesto a prueba al equipo. El marcador no siempre ha caído de nuestro lado, pero cada partido nos da una razón más para volver a entrenar y pelear la siguiente pelota.</p>
-        <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">Nos mueve la ambición de Blue Lock: jugar con personalidad, buscar el gol y confiar en los que tenemos al lado. El escudo es de Los Chavales; el espíritu, de todo el equipo.</p>
+        <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">Nos mueve la ambición de jugar con personalidad, buscar el gol y confiar en los que tenemos al lado. El escudo es de Los Chavales; el espíritu, de todo el equipo.</p>
         <div className="mt-8 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 dark:border-slate-700 sm:gap-7">
           <div><p className="font-display text-xl font-bold uppercase text-navy dark:text-white">Compromiso</p><p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Dejarlo todo por el compañero.</p></div>
           <div><p className="font-display text-xl font-bold uppercase text-navy dark:text-white">Comunidad</p><p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">El barrio siempre juega con nosotros.</p></div>
@@ -100,14 +100,14 @@ function RivalCrest() { return <div className="flex h-[76px] w-[68px] items-cent
 function Team() {
   return <section className="section-pad bg-white dark:bg-night">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><SectionHeading kicker="LOS QUE LO DAN TODO" title={<>Nuestra <em>plantilla.</em></>} /><p className="max-w-sm pb-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Formación de fútbol 7 con escenas de acción de los personajes de BLUE LOCK.</p></div>
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><SectionHeading kicker="LOS QUE LO DAN TODO" title={<>Nuestra <em>plantilla.</em></>} /><p className="max-w-sm pb-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Siete jugadores colocados en una formación de fútbol 7.</p></div>
       <div className="mt-9 sm:mt-12">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-extrabold tracking-[.18em] text-slate-500 dark:text-slate-400"><span>FORMACIÓN 1–2–3–1</span><span>SIETE EN EL CAMPO</span></div>
         <div className="football-pitch">
           <div className="pitch-box pitch-box-top" aria-hidden="true"/><div className="pitch-box pitch-box-bottom" aria-hidden="true"/><div className="pitch-goal pitch-goal-top" aria-hidden="true"/><div className="pitch-goal pitch-goal-bottom" aria-hidden="true"/>
           <div className="football-formation">
             {players.map((player) => <article key={player.number} className="formation-player" style={{ gridColumn: player.column, gridRow: player.row }}>
-              <div className="formation-photo-wrap"><img src={player.photo} alt={`${player.first} ${player.last} en una escena de partido de BLUE LOCK`} loading="lazy" className="formation-photo"/><span className="formation-number">{player.number}</span></div>
+              <div className="formation-photo-wrap"><img src={player.photo} alt={`${player.first} ${player.last} en una escena de partido`} loading="lazy" className="formation-photo"/><span className="formation-number">{player.number}</span></div>
               <p className="formation-name">{player.first} {player.last}</p><span className="formation-position">{player.position}</span>
             </article>)}
           </div>
@@ -128,7 +128,6 @@ function Gallery() {
       <div className="grid auto-rows-[190px] grid-cols-1 gap-3 min-[500px]:grid-cols-2 sm:auto-rows-[210px] md:grid-cols-4 md:auto-rows-[180px] lg:auto-rows-[220px]">
         {gallery.map((item) => <figure key={item.title} className={`gallery-tile group relative overflow-hidden bg-navy ${item.span}`}><img src={item.photo} alt={item.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-105 ${item.poster ? 'object-cover' : 'object-contain bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 p-3'}`}/><div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-90 transition group-hover:opacity-100"/><figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5"><span className="text-[9px] font-bold tracking-[.2em] text-gold">{item.category}</span><p className="mt-1 font-display text-xl font-bold uppercase sm:text-2xl">{item.title}</p></figcaption></figure>)}
       </div>
-      <p className="mt-4 max-w-3xl text-[11px] leading-5 text-slate-400">Arte promocional de <a className="underline underline-offset-2" href={blueLockOfficialPage} target="_blank" rel="noreferrer">BLUE LOCK</a>. La captura de la alineación de la temporada 2, episodio 6, procede de <a className="underline underline-offset-2" href="https://butwhytho.net/2024/11/blue-lock-season-2-episode-6-review/" target="_blank" rel="noreferrer">este artículo</a>.</p>
       <a href="#contacto" className="link-arrow mt-5 sm:hidden">Síguenos <ArrowIcon /></a>
     </div>
   </section>
@@ -139,7 +138,7 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="bg-[#0a1c2d] text-white"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:px-8 md:grid-cols-[1fr_auto] md:items-center lg:px-10"><a href="#inicio" className="flex items-center gap-3"><Crest className="h-12 w-11"/><span><span className="block font-display text-lg font-bold tracking-wide">LOS CHAVALES <b className="text-gold">FC</b></span><span className="mt-0.5 block text-[10px] tracking-[.2em] text-white/45">UN EQUIPO. UNA FAMILIA.</span></span></a><nav aria-label="Navegación de pie de página" className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/65 sm:gap-7">{[['Inicio','#inicio'],['Equipo','#equipo'],['Partidos','#partidos'],['Galería','#galeria'],['Contacto','#contacto']].map(([label, href]) => <a className="footer-link" key={href} href={href}>{label}</a>)}</nav><div className="flex gap-5 text-[10px] font-bold tracking-[.16em] text-white/45 md:col-span-2"><a className="footer-link" href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a className="footer-link" href="https://youtube.com/" target="_blank" rel="noreferrer">YOUTUBE ↗</a><span>Enlaces de ejemplo</span></div><div className="border-t border-white/10 pt-5 text-xs text-white/40 md:col-span-2 md:flex md:justify-between"><span>© {new Date().getFullYear()} Los Chavales FC · Hecho en equipo.</span><span className="mt-2 block md:mt-0">Fan page · BLUE LOCK es propiedad de sus titulares.</span></div></div></footer>
+  return <footer className="bg-[#0a1c2d] text-white"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:px-8 md:grid-cols-[1fr_auto] md:items-center lg:px-10"><a href="#inicio" className="flex items-center gap-3"><Crest className="h-12 w-11"/><span><span className="block font-display text-lg font-bold tracking-wide">LOS CHAVALES <b className="text-gold">FC</b></span><span className="mt-0.5 block text-[10px] tracking-[.2em] text-white/45">UN EQUIPO. UNA FAMILIA.</span></span></a><nav aria-label="Navegación de pie de página" className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white/65 sm:gap-7">{[['Inicio','#inicio'],['Equipo','#equipo'],['Partidos','#partidos'],['Galería','#galeria'],['Contacto','#contacto']].map(([label, href]) => <a className="footer-link" key={href} href={href}>{label}</a>)}</nav><div className="flex gap-5 text-[10px] font-bold tracking-[.16em] text-white/45 md:col-span-2"><a className="footer-link" href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a className="footer-link" href="https://youtube.com/" target="_blank" rel="noreferrer">YOUTUBE ↗</a><span>Enlaces de ejemplo</span></div><div className="border-t border-white/10 pt-5 text-xs text-white/40 md:col-span-2 md:flex md:justify-between"><span>© {new Date().getFullYear()} Los Chavales FC · Hecho en equipo.</span><span className="mt-2 block md:mt-0">Las imágenes y escudos pertenecen a sus titulares.</span></div></div></footer>
 }
 
 function SectionHeading({ kicker, title }) { return <div><p className="eyebrow text-gold-dark dark:text-gold">{kicker}</p><h2 className="mt-2 font-display text-4xl font-extrabold uppercase leading-[.95] text-navy dark:text-white sm:text-5xl lg:text-[3.6rem]">{title}</h2><span className="mt-4 block h-1 w-14 bg-gold" /></div> }

@@ -7,7 +7,7 @@ Web de presentación para el equipo Los Chavales FC. La identidad usa el escudo 
 - React 19 y JavaScript.
 - Vite 7.
 - Tailwind CSS 4 mediante el plugin de Vite y configuración CSS-first.
-- Escudo del club en PNG y un identificador gráfico original para el rival.
+- Escudo del club en PNG y escudo del Barça para identificar al rival.
 
 ## Requisitos e instalación
 
@@ -49,14 +49,14 @@ public/images/
 
 - Próximo partido: Barça, domingo 6 de diciembre de 2026 a las 21:00. El lugar está pendiente de confirmar.
 - Balance: 7 partidos jugados, 1 victoria, 6 derrotas y 5 goles.
-- La plantilla está representada por Yoichi Isagi, Rin Itoshi, Seishiro Nagi, Meguru Bachira, Hyoma Chigiri y Gin Gagamaru.
+- La plantilla de fútbol 7 está representada por Rin Itoshi, Meguru Bachira, Yoichi Isagi, Seishiro Nagi, Hyoma Chigiri, Reo Mikage y Gin Gagamaru.
 - Los datos editables se encuentran en `src/data/clubData.js`.
 
 ## Identidad, imágenes y atribución
 
-Tailwind se importa con `@import "tailwindcss"`; los tokens de color, tipografía y animación están en `@theme`. El azul oscuro y el blanco del club dominan; el dorado se conserva como acento. El escudo usado en Navbar y secciones está en `public/images/los-chavales-crest.png`.
+Tailwind se importa con `@import "tailwindcss"`; los tokens de color, tipografía y animación están en `@theme`. El azul oscuro y el blanco del club dominan; el dorado se conserva como acento. El escudo usado en Navbar y secciones está en `public/images/los-chavales-crest.png`. La portada muestra una versión ampliada y desenfocada de ese mismo escudo.
 
-El arte de temporada 2 y los retratos de personajes se cargan desde la [web oficial de BLUE LOCK](https://tv.bluelock-pr.com/tv2nd/), por lo que requieren conexión a Internet. © Muneyuki Kaneshiro, Yusuke Nomura, Kodansha / BLUE LOCK Production Committee. Es una página de afición; Los Chavales FC no se presenta como afiliado a BLUE LOCK. Sustituye estos recursos por imágenes propias o con licencia antes de publicar la web.
+El arte oficial de BLUE LOCK se enlaza desde la [web oficial de la serie](https://tv.bluelock-pr.com/tv2nd/). La foto grupal de la sección del equipo es una captura de la temporada 2, episodio 6, publicada en [But Why Tho?](https://butwhytho.net/2024/11/blue-lock-season-2-episode-6-review/). Las escenas de acción de la formación se cargan desde ABEMA, FandomWire, IDN Times, Anime Natalie, SoapCentral y la cuenta oficial BLUE LOCK EN en X. El escudo del Barça se enlaza desde [Wikinews](https://en.wikinews.org/wiki/File:FC_Barcelona_(crest).svg). Estos recursos externos requieren conexión a Internet. BLUE LOCK, el Barça y sus marcas pertenecen a sus titulares; la página es de afición y no implica afiliación. Revisa licencias y permisos antes de publicar.
 
 ## Modo claro y oscuro
 
@@ -64,7 +64,7 @@ El botón de la barra alterna entre temas. La preferencia queda guardada en `loc
 
 ## Responsive y movimiento
 
-El diseño parte de móvil. Navbar, partido, tarjetas y galería cambian de distribución con los breakpoints de Tailwind. La entrada del hero muestra primero un balón animado y después el contenido. Las animaciones se reducen cuando el sistema tiene activa la opción `prefers-reduced-motion`.
+El diseño parte de móvil. Navbar, partido, formación de fútbol 7 y galería cambian de distribución con los breakpoints de Tailwind. La entrada del hero muestra primero un balón animado y después el contenido. Las animaciones se reducen cuando el sistema tiene activa la opción `prefers-reduced-motion`.
 
 ## Comprobaciones y uso de IA
 

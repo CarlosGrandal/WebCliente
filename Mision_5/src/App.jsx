@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Crest from './components/Crest.jsx'
 import Navbar from './components/Navbar.jsx'
-import { blueLockOfficialPage, blueLockSeasonTwoKeyVisual, gallery, nextMatch, players, stats } from './data/clubData.js'
+import { barcaCrest, blueLockOfficialPage, blueLockSeasonTwoKeyVisual, blueLockTeamStill, gallery, nextMatch, players, stats } from './data/clubData.js'
 
 export default function App() {
   const [dark, setDark] = useState(() => {
@@ -32,13 +32,13 @@ export default function App() {
 
 function Hero() {
   return <section id="inicio" className="hero relative isolate flex min-h-[640px] items-center overflow-hidden text-white sm:min-h-[690px] lg:min-h-[760px]">
-    <img className="hero-art absolute -z-20 object-contain object-right-bottom" src={blueLockSeasonTwoKeyVisual} alt="Arte promocional de los jugadores de BLUE LOCK temporada 2" fetchPriority="high" />
+    <img className="hero-watermark absolute -z-20" src="/images/los-chavales-crest.png" alt="" aria-hidden="true" fetchPriority="high" />
     <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/95 to-navy/45" />
     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
     <div className="hero-ball" aria-hidden="true"><FootballIcon /></div>
     <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-24 sm:px-8 lg:px-10 lg:pb-24">
       <div className="hero-copy max-w-3xl animate-fade-in lg:max-w-[58%]">
-        <div className="mb-7 flex items-center gap-4 sm:mb-8"><Crest className="h-[74px] w-[66px] drop-shadow-lg sm:h-24 sm:w-[86px]"/><div><p className="eyebrow text-gold">DESDE EL BARRIO, CON ORGULLO</p><p className="mt-1 text-xs font-semibold tracking-[.18em] text-white/65 sm:text-sm">CLUB DE FÚTBOL · MADRID</p></div></div>
+        <div className="mb-7 flex items-center gap-4 sm:mb-8"><Crest className="h-[74px] w-[66px] drop-shadow-lg sm:h-24 sm:w-[86px]"/><p className="eyebrow text-gold sm:text-sm">DESDE EL BARRIO, CON ORGULLO</p></div>
         <p className="mb-1 font-display text-sm font-bold tracking-[.28em] text-gold sm:text-base">UN EQUIPO. UNA FAMILIA. UNA PASIÓN.</p>
         <h1 className="max-w-[900px] font-display text-[clamp(3.4rem,11vw,7.8rem)] font-extrabold uppercase leading-[.82] tracking-tight">Los Chavales<br/><span className="text-white">FC</span><span className="text-gold">.</span></h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:mt-8 sm:text-lg">Siete partidos. Cinco goles. Y un equipo que vuelve al campo con más hambre.</p>
@@ -47,7 +47,6 @@ function Hero() {
           <a className="button button-outline" href="#partidos">Próximo partido <ArrowIcon /></a>
         </div>
       </div>
-      <a className="hero-credit absolute bottom-7 right-6 text-[10px] font-semibold tracking-wide text-white/55 underline decoration-white/25 underline-offset-4 lg:right-10" href={blueLockOfficialPage} target="_blank" rel="noreferrer">Arte oficial BLUE LOCK · Temporada 2</a>
     </div>
     <div className="absolute bottom-0 left-0 right-0 h-1 bg-gold" />
   </section>
@@ -57,8 +56,8 @@ function About() {
   return <section id="equipo" className="section-pad bg-slate-50 dark:bg-slate-900/70">
     <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-20 lg:px-10">
       <div className="relative order-2 lg:order-1">
-        <img src={players[2].photo} alt="Seishiro Nagi, jugador de BLUE LOCK" className="aspect-[4/3] w-full rounded-sm bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 object-contain object-bottom p-2 shadow-xl sm:p-5" loading="lazy" />
-        <div className="absolute -bottom-5 right-4 border-l-4 border-gold bg-navy px-5 py-4 text-white shadow-xl sm:right-8 sm:px-7"><p className="font-display text-2xl font-bold uppercase sm:text-3xl">De aquí, de todos</p><p className="mt-1 text-xs tracking-wide text-white/70">NUESTRO BARRIO · NUESTRA CAMISETA</p></div>
+        <img src={blueLockTeamStill} alt="Los jugadores de BLUE LOCK y la selección U-20 forman sobre el campo antes del partido" className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl" loading="lazy" />
+        <div className="absolute -bottom-5 right-4 border-l-4 border-gold bg-navy px-5 py-4 text-white shadow-xl sm:right-8 sm:px-7"><p className="font-display text-2xl font-bold uppercase sm:text-3xl">Blue Lock vs. U-20</p><p className="mt-1 text-xs tracking-wide text-white/70">IMAGEN DE LA TEMPORADA 2</p></div>
         <div className="absolute -left-3 -top-3 -z-0 h-24 w-24 border-l-2 border-t-2 border-gold/70 sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
       </div>
       <div className="order-1 lg:order-2">
@@ -96,17 +95,23 @@ function Match() {
   </section>
 }
 
-function RivalCrest() { return <div className="flex h-[76px] w-[68px] items-center justify-center bg-white/10 sm:h-24 sm:w-[86px]" aria-label="Identificador gráfico de Barça"><svg viewBox="0 0 64 72" className="h-14 w-12 sm:h-[72px] sm:w-14" aria-hidden="true"><path d="M4 4h56v34c0 14-13 24-28 31C17 62 4 52 4 38V4Z" fill="#E7EDF3"/><path d="M10 10h11v45l-1 1-10-10zm17 0h10v50l-5 3-5-3zm16 0h11v36L44 56l-1-1z" fill="#173F5F"/><path d="M10 10h11v20H10zm33 0h11v20H43z" fill="#A53A45"/><text x="32" y="42" textAnchor="middle" fill="#C9A44C" fontFamily="Arial,sans-serif" fontSize="16" fontWeight="900">B</text></svg></div> }
+function RivalCrest() { return <div className="flex h-[76px] w-[68px] items-center justify-center rounded-full bg-white p-2 shadow-lg shadow-black/20 sm:h-24 sm:w-[86px]" aria-label="Escudo del Barça"><img src={barcaCrest} alt="Escudo oficial del FC Barcelona" className="h-full w-full object-contain" /></div> }
 
 function Team() {
   return <section className="section-pad bg-white dark:bg-night">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><SectionHeading kicker="LOS QUE LO DAN TODO" title={<>Nuestra <em>plantilla.</em></>} /><p className="max-w-sm pb-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Los protagonistas de Blue Lock salen al campo con la camiseta de Los Chavales FC.</p></div>
-      <div className="mt-9 grid grid-cols-1 gap-5 min-[500px]:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
-        {players.map((player, index) => <article key={player.number} className="player-card group animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-          <div className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950"><div className="player-glow"/><img src={player.photo} alt={`${player.first} ${player.last}, personaje de BLUE LOCK`} loading="lazy" className="relative z-10 aspect-[4/4.5] w-full object-contain object-bottom p-2 transition duration-500 group-hover:scale-[1.04] sm:p-3"/><span className="absolute right-3 top-2 z-20 font-display text-6xl font-extrabold leading-none text-white/80 drop-shadow-md">{player.number}</span><span className="absolute bottom-0 left-0 z-20 bg-gold px-3 py-1 text-[10px] font-extrabold tracking-[.17em] text-navy">{player.position}</span></div>
-          <div className="border border-t-0 border-slate-200 bg-white px-4 py-4 transition-colors dark:border-slate-700 dark:bg-slate-900 sm:px-5"><p className="text-sm font-medium text-slate-500 dark:text-slate-400">{player.first}</p><h3 className="font-display text-2xl font-bold uppercase leading-tight text-navy dark:text-white">{player.last}</h3></div>
-        </article>)}
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><SectionHeading kicker="LOS QUE LO DAN TODO" title={<>Nuestra <em>plantilla.</em></>} /><p className="max-w-sm pb-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Formación de fútbol 7 con escenas de acción de los personajes de BLUE LOCK.</p></div>
+      <div className="mt-9 sm:mt-12">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-extrabold tracking-[.18em] text-slate-500 dark:text-slate-400"><span>FORMACIÓN 1–2–3–1</span><span>SIETE EN EL CAMPO</span></div>
+        <div className="football-pitch">
+          <div className="pitch-box pitch-box-top" aria-hidden="true"/><div className="pitch-box pitch-box-bottom" aria-hidden="true"/><div className="pitch-goal pitch-goal-top" aria-hidden="true"/><div className="pitch-goal pitch-goal-bottom" aria-hidden="true"/>
+          <div className="football-formation">
+            {players.map((player) => <article key={player.number} className="formation-player" style={{ gridColumn: player.column, gridRow: player.row }}>
+              <div className="formation-photo-wrap"><img src={player.photo} alt={`${player.first} ${player.last} en una escena de partido de BLUE LOCK`} loading="lazy" className="formation-photo"/><span className="formation-number">{player.number}</span></div>
+              <p className="formation-name">{player.first} {player.last}</p><span className="formation-position">{player.position}</span>
+            </article>)}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -117,7 +122,16 @@ function Stats() {
 }
 
 function Gallery() {
-  return <section id="galeria" className="section-pad bg-white dark:bg-night"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><div className="mb-8 flex items-end justify-between sm:mb-10"><SectionHeading kicker="VIVIRLO JUNTOS" title={<>Momentos de <em>equipo.</em></>} /><a href="#contacto" className="link-arrow hidden sm:inline-flex">Síguenos <ArrowIcon /></a></div><div className="grid auto-rows-[190px] grid-cols-1 gap-3 min-[500px]:grid-cols-2 sm:auto-rows-[210px] md:grid-cols-4 md:auto-rows-[180px] lg:auto-rows-[220px]">{gallery.map((item) => <figure key={item.title} className={`gallery-tile group relative overflow-hidden bg-navy ${item.span}`}><img src={item.photo} alt={item.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-105 ${item.poster ? 'object-cover' : 'object-contain bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 p-3'}`}/><div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-90 transition group-hover:opacity-100"/><figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5"><span className="text-[9px] font-bold tracking-[.2em] text-gold">{item.category}</span><p className="mt-1 font-display text-xl font-bold uppercase sm:text-2xl">{item.title}</p></figcaption></figure>)}</div><a href="#contacto" className="link-arrow mt-5 sm:hidden">Síguenos <ArrowIcon /></a></div></section>
+  return <section id="galeria" className="section-pad bg-white dark:bg-night">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="mb-8 flex items-end justify-between sm:mb-10"><SectionHeading kicker="VIVIRLO JUNTOS" title={<>Momentos de <em>equipo.</em></>} /><a href="#contacto" className="link-arrow hidden sm:inline-flex">Síguenos <ArrowIcon /></a></div>
+      <div className="grid auto-rows-[190px] grid-cols-1 gap-3 min-[500px]:grid-cols-2 sm:auto-rows-[210px] md:grid-cols-4 md:auto-rows-[180px] lg:auto-rows-[220px]">
+        {gallery.map((item) => <figure key={item.title} className={`gallery-tile group relative overflow-hidden bg-navy ${item.span}`}><img src={item.photo} alt={item.title} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-105 ${item.poster ? 'object-cover' : 'object-contain bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 p-3'}`}/><div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-90 transition group-hover:opacity-100"/><figcaption className="absolute bottom-0 left-0 p-4 text-white sm:p-5"><span className="text-[9px] font-bold tracking-[.2em] text-gold">{item.category}</span><p className="mt-1 font-display text-xl font-bold uppercase sm:text-2xl">{item.title}</p></figcaption></figure>)}
+      </div>
+      <p className="mt-4 max-w-3xl text-[11px] leading-5 text-slate-400">Arte promocional de <a className="underline underline-offset-2" href={blueLockOfficialPage} target="_blank" rel="noreferrer">BLUE LOCK</a>. La captura de la alineación de la temporada 2, episodio 6, procede de <a className="underline underline-offset-2" href="https://butwhytho.net/2024/11/blue-lock-season-2-episode-6-review/" target="_blank" rel="noreferrer">este artículo</a>.</p>
+      <a href="#contacto" className="link-arrow mt-5 sm:hidden">Síguenos <ArrowIcon /></a>
+    </div>
+  </section>
 }
 
 function Contact() {

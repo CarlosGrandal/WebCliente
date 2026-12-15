@@ -1,7 +1,7 @@
 # MiiWii
 
-Base de una enciclopedia digital dedicada a los videojuegos de Nintendo Wii.
-La interfaz está en español y utiliza Next.js 16, App Router y TypeScript.
+Enciclopedia en español de videojuegos de Nintendo Wii, creada con Next.js 16,
+App Router y TypeScript.
 
 ## Desarrollo local
 
@@ -10,23 +10,39 @@ npm install
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Abre [http://localhost:3000](http://localhost:3000). En PowerShell de Windows,
+si la política bloquea `npm.ps1`, usa `npm.cmd run dev`.
 
-## Comandos
+## Scripts
 
 - `npm run dev`: inicia el servidor local.
 - `npm run build`: genera la compilación de producción.
 - `npm start`: sirve la compilación de producción.
 - `npm run lint`: analiza el código con ESLint.
 
+## API
+
+- `GET /api/juegos`: lista los juegos; admite `genero`, `anio` y `busqueda` (o `q`).
+- `GET /api/juegos/:slug`: devuelve una ficha o un error 404 tipado.
+- `POST /api/juegos`: acepta propuestas pendientes. El JSON requiere `title`,
+  `description`, `releaseDate` (`AAAA-MM-DD`), `releaseRegion`, `developer`,
+  `publisher`, `genre` (lista de géneros admitidos) y `players` (objeto `{ min,
+  max }` o `null`). El servidor deriva el slug y el año.
+
+Las propuestas se guardan en memoria del proceso, separadas del catálogo. No hay
+base de datos: pueden perderse al reiniciar el servidor y no se comparten entre
+instancias o despliegues. La respuesta 201 confirma la recepción temporal, no la
+publicación del videojuego.
+
 ## Estructura
 
-- `app/`: rutas, layouts, estados de carga y endpoints de la API.
-- `components/`: piezas visuales compartidas y de catálogo.
-- `lib/`: acceso y lógica de los datos de juegos.
-- `types/`: tipos TypeScript del dominio.
-- `public/images/`: recursos de imagen estáticos del proyecto.
+- `app/`: rutas, layouts, componentes de estado y Route Handlers.
+- `components/`: cabecera, footer, catálogo, fichas y portadas.
+- `lib/games-data.ts`: catálogo local; `lib/games.ts` concentra las consultas.
+- `lib/game-validation.ts` y `lib/game-proposals.ts`: validación y propuestas.
+- `types/`: tipos de juegos y respuestas API.
+- `public/covers/`: portadas locales; las propuestas sin portada usan placeholders.
+- `docs/cover-sources.md`: páginas de origen de las portadas descargadas.
 
-La ruta dinámica `app/juegos/[slug]` está conectada a `lib/games.ts` y muestra
-la página 404 hasta que existan fichas. La API ofrece `GET /api/juegos` y
-`GET /api/juegos/:slug`.
+Las fechas de la colección corresponden a la edición europea (PAL). Las
+valoraciones son ejemplos editoriales de MiiWii y no puntuaciones oficiales.

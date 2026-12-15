@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { EmptyCatalog } from "@/components/games/empty-catalog";
+import { CatalogExplorer } from "@/components/games/catalog-explorer";
+import { getGames } from "@/lib/games";
 
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -7,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 export default function GamesPage() {
+  const games = getGames();
+
   return (
     <section className="page-wrap container" aria-labelledby="games-title">
       <header className="page-heading">
@@ -14,7 +17,7 @@ export default function GamesPage() {
         <h1 id="games-title">Catálogo de juegos</h1>
         <p>Un espacio para conocer los videojuegos que formaron parte de la experiencia Wii.</p>
       </header>
-      <EmptyCatalog />
+      <CatalogExplorer initialGames={games} />
     </section>
   );
 }

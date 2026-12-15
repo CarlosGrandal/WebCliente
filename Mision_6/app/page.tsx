@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeaturedGames } from "@/components/games/featured-games";
 
 export default function HomePage() {
   return (
@@ -32,6 +33,8 @@ export default function HomePage() {
           <Link className="text-link" href="/acerca">Conoce MiiWii <span aria-hidden="true">→</span></Link>
         </div>
       </section>
+
+      <FeaturedGames />
 
       <section className="home-bottom container" aria-label="Explora MiiWii">
         <div>

@@ -161,10 +161,10 @@ Pasos para desplegar cuando se autorice:
 2. Conecta el proveedor Git y selecciona el repositorio de MiiWii. No cambies la configuración del repositorio para esta guía.
 3. Selecciona la carpeta raíz que contiene `package.json` si Vercel no la detecta automáticamente.
 4. Comprueba el preset **Next.js**, el comando de instalación `npm install` y el comando de build `npm run build`.
-5. Deja vacías las variables de entorno para el catálogo actual y pulsa **Deploy** solo cuando decidas publicar.
-6. Vercel asigna un subdominio `.vercel.app` basado en el nombre del proyecto. Comprueba en el panel si `miiwii.vercel.app` está libre; esos nombres se asignan por orden de solicitud, así que no se puede garantizar su disponibilidad antes de crear el proyecto. Si ya está ocupado, elige otro nombre de proyecto o añade un dominio propio en **Settings → Domains**.
+5. Deja vacías las variables de entorno para el catálogo actual y pulsa **Deploy** cuando autorices la publicación. MiiWii ya tiene un despliegue de producción.
+6. Vercel asigna un subdominio `.vercel.app` basado en el nombre del proyecto. En este caso, `miiwii.vercel.app` quedó disponible y se asignó al proyecto. La disponibilidad de otros nombres depende de su asignación en Vercel.
 
-**URL de producción:** pendiente. El proyecto no se ha desplegado. `https://miiwii.vercel.app` es el nombre objetivo, sujeto a disponibilidad en Vercel; su disponibilidad debe confirmarse en el panel al crear el proyecto.
+**URL de producción:** [https://miiwii.vercel.app](https://miiwii.vercel.app).
 
 Documentación consultada: [Next.js en Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs), [runtimes de Vercel Functions](https://vercel.com/docs/functions/runtimes), [importar repositorios Git](https://vercel.com/docs/git) y [dominios de Vercel](https://vercel.com/docs/domains/working-with-domains).
 
@@ -184,4 +184,4 @@ Registro para completar con cualquier otro problema real observado durante la su
 
 ## Estado de publicación
 
-El código queda preparado para una conexión posterior a Vercel. No hay URL de producción confirmada ni se ha autorizado un despliegue.
+El proyecto está publicado en Vercel y la URL de producción responde correctamente. Las propuestas POST permanecen temporales en memoria del proceso; añade una base de datos externa antes de depender de ellas como almacenamiento persistente.

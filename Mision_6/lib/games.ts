@@ -8,6 +8,8 @@ export interface GameFilters {
   search?: string;
 }
 
+export type GameSort = "title" | "rating" | "newest" | "oldest";
+
 export function getGames(filters: GameFilters = {}): Game[] {
   const genre = filters.genre ? normalizeSearchText(filters.genre) : "";
   const search = filters.search ? normalizeSearchText(filters.search) : "";
@@ -49,4 +51,19 @@ export function getRelatedGames(game: Game, limit = 3): Game[] {
   );
   const fallback = games.filter((candidate) => candidate.id !== game.id && !related.includes(candidate));
   return [...related, ...fallback].slice(0, limit);
+}
+
+export function sortGames(gamesToSort: readonly Game[], sortBy: GameSort): Game[] {
+  return [...gamesToSort].sort((first, second) => {
+    if (sortBy === "rating") {
+      return (second.rating ?? -1) - (first.rating ?? -1) || first.title.localeCompare(second.title, "es");
+    }
+    if (sortBy === "newest") {
+      return second.releaseYear - first.releaseYear || first.title.localeCompare(second.title, "es");
+    }
+    if (sortBy === "oldest") {
+      return first.releaseYear - second.releaseYear || first.title.localeCompare(second.title, "es");
+    }
+    return first.title.localeCompare(second.title, "es", { sensitivity: "base" });
+  });
 }

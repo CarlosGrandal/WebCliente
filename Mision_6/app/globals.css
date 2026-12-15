@@ -100,6 +100,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .not-found h1 { margin: 0; font-family: var(--font-display); font-size: 42px; letter-spacing: -2px; }
 .not-found p { max-width: 400px; margin: 14px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .loading-line { width: 250px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #eff4f6, #e1f3f9, #eff4f6); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.loading-state { display: flex; min-height: 48vh; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; }
+.loading-state p { margin: 0; color: #64737c; font-size: 13px; }
+.error-state { gap: 10px; }
 
 @keyframes disc-float { 0%, 100% { transform: translateY(0) rotate(-18deg); } 50% { transform: translateY(-9px) rotate(-14deg); } }
 @keyframes shimmer { to { background-position: -200% 0; } }

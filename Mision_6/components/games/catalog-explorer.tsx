@@ -5,6 +5,7 @@ import { GAME_GENRES } from "@/types/game";
 import type { Game } from "@/types/game";
 import type { GamesApiResponse } from "@/types/api";
 import { normalizeSearchText } from "@/lib/utils";
+import { sortGames, type GameSort } from "@/lib/games";
 import { GameCard } from "@/components/games/game-card";
 
 export function CatalogExplorer({ initialGames }: { initialGames: Game[] }) {
@@ -12,7 +13,7 @@ export function CatalogExplorer({ initialGames }: { initialGames: Game[] }) {
   const [search, setSearch] = useState("");
   const [genre, setGenre] = useState("");
   const [year, setYear] = useState("");
-  const [sortBy, setSortBy] = useState<"title" | "rating" | "newest" | "oldest">("title");
+  const [sortBy, setSortBy] = useState<GameSort>("title");
   const [requestState, setRequestState] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
@@ -48,12 +49,7 @@ export function CatalogExplorer({ initialGames }: { initialGames: Game[] }) {
       return matchesTitle && matchesGenre && matchesYear;
     });
 
-    return result.sort((first, second) => {
-      if (sortBy === "rating") return (second.rating ?? -1) - (first.rating ?? -1) || first.title.localeCompare(second.title, "es");
-      if (sortBy === "newest") return second.releaseYear - first.releaseYear || first.title.localeCompare(second.title, "es");
-      if (sortBy === "oldest") return first.releaseYear - second.releaseYear || first.title.localeCompare(second.title, "es");
-      return first.title.localeCompare(second.title, "es", { sensitivity: "base" });
-    });
+    return sortGames(result, sortBy);
   }, [games, search, genre, year, sortBy]);
 
   const years = useMemo(

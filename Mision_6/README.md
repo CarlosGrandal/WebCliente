@@ -19,6 +19,17 @@ si la política bloquea `npm.ps1`, usa `npm.cmd run dev`.
 - `npm run build`: genera la compilación de producción.
 - `npm start`: sirve la compilación de producción.
 - `npm run lint`: analiza el código con ESLint.
+- `npm test`: ejecuta la suite una vez.
+- `npm run test:watch`: vuelve a ejecutar los tests al detectar cambios.
+- `npm run test:coverage`: genera el informe de cobertura V8 en `coverage/`.
+- `npm run typecheck`: comprueba los tipos TypeScript sin emitir archivos.
+
+## Pruebas
+
+Vitest y React Testing Library cubren las consultas y ordenación del catálogo,
+los Route Handlers, el buscador, los favoritos en `localStorage`, la hidratación
+y los estados de carga y error. Los tests usan el catálogo local y no necesitan
+acceso a Internet.
 
 ## Interfaz
 

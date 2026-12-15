@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FeaturedGames } from "@/components/games/featured-games";
+import { HomeMiiShowcase } from "@/components/games/home-mii-showcase";
 import { PopularGames } from "@/components/games/popular-games";
 
 export default function HomePage() {
@@ -18,13 +19,7 @@ export default function HomePage() {
           <p className="hero-note"><span aria-hidden="true">◎</span> Un homenaje a jugar juntos</p>
         </div>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbit orbit-outer" />
-          <div className="orbit orbit-inner" />
-          <div className="disc"><span className="disc-hole" /><span className="disc-shine" /></div>
-          <div className="hero-caption"><span className="caption-dot" /> Una consola. Infinitas historias.</div>
-          <div className="art-index">01 <span>/</span> WII</div>
-        </div>
+        <HomeMiiShowcase />
       </section>
 
       <section className="intro-band">

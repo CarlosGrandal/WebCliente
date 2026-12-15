@@ -11,7 +11,7 @@ export function SiteHeader() {
         <nav className="primary-nav" aria-label="Navegación principal">
           <Link href="/">Inicio</Link>
           <Link className="nav-catalog" href="/juegos">Catálogo <span aria-hidden="true">⌄</span></Link>
-          <Link href="/acerca">Acerca de MiiWii</Link>
+          <Link href="/acerca-de">Acerca de MiiWii</Link>
         </nav>
       </div>
     </header>

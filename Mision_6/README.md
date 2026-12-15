@@ -20,6 +20,17 @@ si la política bloquea `npm.ps1`, usa `npm.cmd run dev`.
 - `npm start`: sirve la compilación de producción.
 - `npm run lint`: analiza el código con ESLint.
 
+## Interfaz
+
+- `/`: portada editorial con selecciones destacadas y populares.
+- `/juegos`: catálogo con búsqueda, filtros por género y año, ordenación y favoritos.
+- `/juegos/[slug]`: ficha dinámica con datos del videojuego y títulos relacionados.
+- `/acerca-de`: propósito y tecnologías del proyecto. `/acerca` redirige a esta ruta.
+
+Los favoritos se guardan en `localStorage` del navegador. La interfaz conserva una
+salida inicial idéntica en servidor e hidratación y lee el almacenamiento después
+de la hidratación para evitar diferencias de marcado.
+
 ## API
 
 - `GET /api/juegos`: lista los juegos; admite `genero`, `anio` y `busqueda` (o `q`).

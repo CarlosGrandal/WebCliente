@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FeaturedGames } from "@/components/games/featured-games";
+import { PopularGames } from "@/components/games/popular-games";
 
 export default function HomePage() {
   return (
@@ -30,18 +31,19 @@ export default function HomePage() {
         <div className="container intro-band-inner">
           <p className="eyebrow">Hecho para fans</p>
           <p>Un archivo para descubrir, recordar y compartir los juegos de una generación.</p>
-          <Link className="text-link" href="/acerca">Conoce MiiWii <span aria-hidden="true">→</span></Link>
+          <Link className="text-link" href="/acerca-de">Conoce MiiWii <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
       <FeaturedGames />
+      <PopularGames />
 
       <section className="home-bottom container" aria-label="Explora MiiWii">
         <div>
           <span className="section-index">01 — CATÁLOGO</span>
           <h2>Todo empieza con un juego.</h2>
         </div>
-        <p>Estamos preparando el espacio donde cada ficha contará su propia historia.</p>
+        <p>Consulta fechas, estudios, géneros y datos de cada aventura en una ficha propia.</p>
         <Link className="text-link" href="/juegos">Ir al catálogo <span aria-hidden="true">→</span></Link>
       </section>
     </>

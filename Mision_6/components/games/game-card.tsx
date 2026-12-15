@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GameCover } from "@/components/games/game-cover";
+import { FavoriteButton } from "@/components/games/favorite-button";
 import type { Game } from "@/types/game";
 
 export function GameCard({ game }: { game: Game }) {
@@ -27,6 +28,7 @@ export function GameCard({ game }: { game: Game }) {
           </div>
         </div>
       </Link>
+      <FavoriteButton gameId={game.id} className="game-card-favorite" />
     </article>
   );
 }

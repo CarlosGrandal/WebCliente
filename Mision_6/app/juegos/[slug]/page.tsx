@@ -2,7 +2,13 @@ import { notFound } from "next/navigation";
 import { GameCover } from "@/components/games/game-cover";
 import { GameCard } from "@/components/games/game-card";
 import { FavoriteButton } from "@/components/games/favorite-button";
-import { getGameBySlug, getRelatedGames } from "@/lib/games";
+import { getGameBySlug, getGames, getRelatedGames } from "@/lib/games";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getGames().map((game) => ({ slug: game.slug }));
+}
 
 export default async function GamePage({ params }: PageProps<"/juegos/[slug]">) {
   const { slug } = await params;
